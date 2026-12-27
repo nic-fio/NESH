@@ -4,7 +4,7 @@
 """Builds licence.html from LICENSE.md: a short summary in plain language, the
 required notice, the full text of the PolyForm Noncommercial License 1.0.0 with
 a link to its official source, and the earlier licences of the project (their
-texts are published by publish.sh in licences/).
+texts are published by build.sh in licences/).
 Usage: licence-page.py LICENSE.md > licence.html
 Markdown understood: headings, paragraphs, numbered and bulleted lists,
 **bold**, `code`, [links](url) and <https://autolinks>."""
@@ -12,8 +12,8 @@ import html, re, sys
 
 # --- what changes from one project to the other
 NAME = "NESH"
-SITE = "https://nesh.nicfio.it"
-MAIL = "nesh@nicfio.it"
+SITE = "https://nic-fio.github.io/NESH"
+CONTACT = "https://github.com/nic-fio/NESH/issues"
 REPO = "https://github.com/nic-fio/NESH"
 CURRENT = "0.3.0"
 # (versions, licence, file published in licences/)
@@ -35,7 +35,6 @@ def inline(t):
     t = re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"`(.+?)`", r"<code>\1</code>", t)
-    t = re.sub(r"(?<![\w:/])(" + re.escape(MAIL) + r")", r'<a href="mailto:\1">\1</a>', t)
     return t
 
 
@@ -91,7 +90,7 @@ def licence_page(md):
 <section class="summary">
 <p><strong>%(name)s is free for any noncommercial use</strong>: personal use, study, hobby projects, and use by
 schools, charities and public bodies. For <strong>commercial use</strong>, including use at work inside a company,
-write to <a href="mailto:%(mail)s">%(mail)s</a>.</p>
+open an issue on GitHub: <a href="%(contact)s">%(contact)s</a>.</p>
 <p>The source code is on GitHub: <a href="%(repo)s">%(repo)s</a>.</p>
 </section>
 <p class="notice">%(notice)s</p>
@@ -104,7 +103,7 @@ unchanged. Official source: <a href="%(official)s">%(official)s</a>.</p>
 <p>The PolyForm Noncommercial License covers the current version, %(current)s, too. Whoever has a copy of
 version %(current)s or of an earlier version may use it, at their choice, under the licence it was released with
 or under the PolyForm Noncommercial License 1.0.0.</p>
-<ul>%(earlier)s</ul>""" % dict(name=e(NAME), mail=MAIL, repo=REPO, notice=e(NOTICE), official=OFFICIAL,
+<ul>%(earlier)s</ul>""" % dict(name=e(NAME), contact=CONTACT, repo=REPO, notice=e(NOTICE), official=OFFICIAL,
                                text=body(md, shift=1), current=e(CURRENT), earlier=earlier)
 
 

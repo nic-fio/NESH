@@ -101,9 +101,9 @@ jobs:
 
           **Licence:** PolyForm Noncommercial License 1.0.0, attached here as
           \`LICENSE.md\` and \`NOTICE.md\`: free for any noncommercial use;
-          for commercial use write to nesh@nicfio.it.
+          for commercial use open an issue at https://github.com/nic-fio/NESH/issues.
 
-          Documentation: https://nesh.nicfio.it/
+          Documentation: https://nic-fio.github.io/NESH/
           EOF
           gh release create "$GITHUB_REF_NAME" dist/nesh.efi dist/SHA256SUMS \
             LICENSE.md NOTICE.md \

@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Adds what search engines and link previews need to a page of the site,
 just after its <title>: canonical URL, Open Graph and Twitter card tags, and
-optionally a new title. The manuals in docs/ stay untouched: publish.sh runs
+optionally a new title. The manuals in docs/ stay untouched: build.sh runs
 this on the copies in site/public/.
 
     seo-head.py FILE URL TITLE DESCRIPTION
@@ -22,7 +22,7 @@ tags = """
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{u}">
-<meta property="og:image" content="https://nesh.nicfio.it/og.png">
+<meta property="og:image" content="https://nic-fio.github.io/NESH/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">""".format(u=e(url), t=e(title), d=e(desc))

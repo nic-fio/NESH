@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/nic-fio/NESH/actions/workflows/ci.yml/badge.svg)](https://github.com/nic-fio/NESH/actions/workflows/ci.yml)
 [![Licence: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE.md)
-[Website, documentation and download](https://nesh.nicfio.it/)
+[Website, documentation and download](https://nic-fio.github.io/NESH/)
 
 A modern command shell for UEFI firmware, with a real scripting language.
 One file, `nesh.efi`: nothing to install, one signature for Secure Boot, no
@@ -41,13 +41,13 @@ fs0:\> n = RECORDS(RUN$("map -data"), v$()) : PRINT n; " volumes and disks"
 
 | Document | For |
 |---|---|
-| [User manual](https://nesh.nicfio.it/User%20Manual.html) | Using NESH and writing scripts: every command and function, with examples. |
-| [Technical manual](https://nesh.nicfio.it/Technical%20Manual.html) | Architecture, build, internals, testing, how to extend NESH. |
+| [User manual](https://nic-fio.github.io/NESH/User%20Manual.html) | Using NESH and writing scripts: every command and function, with examples. |
+| [Technical manual](https://nic-fio.github.io/NESH/Technical%20Manual.html) | Architecture, build, internals, testing, how to extend NESH. |
 | [Design decisions and history](docs/decisions-and-history.md) | Why NESH is the way it is. |
 | [Logo](logos/nesh-logo.png) | The NESH logo (PNG, 2172×724, white background). |
 
 The manuals are HTML pages, so GitHub shows them as source code: read them
-online at **https://nesh.nicfio.it/**, or open
+online at **https://nic-fio.github.io/NESH/**, or open
 `docs/User Manual.html` in a browser from a clone (they work offline). Inside
 NESH, `help` and `help NAME` show the same command reference.
 
@@ -88,7 +88,7 @@ make usb             # build/nesh-usb.img, a bootable disk image (needs mtools)
 ## Install
 
 The quickest way is the ready-made disk image from the
-[website](https://nesh.nicfio.it/#get)
+[website](https://nic-fio.github.io/NESH/#get)
 (`nesh-usb.img`, also `make usb`): write it to a USB stick and boot it.
 
 ```
@@ -111,7 +111,8 @@ and the cursor shows in `edit`. What
 AMI, Insyde or Phoenix firmware makes of the rest is the project's main open
 question, and the one thing that cannot be settled here. If you start NESH on a
 real machine, please say how it went — a machine where everything worked is as
-useful a report as one where nothing did: write to **nesh@nicfio.it**.
+useful a report as one where nothing did: fill in the
+[hardware report](https://github.com/nic-fio/NESH/issues/new?template=hardware-report.yml).
 
 Four commands collect most of what the report asks, and NESH can write them to
 the stick you booted from:
@@ -134,8 +135,8 @@ Copyright (c) 2026 Nicola Fiorillo. NESH is **free for any noncommercial
 use**: personal use, study, hobby projects, and use by noncommercial
 organisations such as schools, charities and public bodies. Its source code is
 published under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). For
-**commercial use**, including use at work inside a company, write to
-**nesh@nicfio.it**. [NOTICE.md](NOTICE.md) has the required notice and the
+**commercial use**, including use at work inside a company, open an
+[issue](https://github.com/nic-fio/NESH/issues). [NOTICE.md](NOTICE.md) has the required notice and the
 third-party components, which keep their own licences.
 
 The PolyForm Noncommercial License covers the current version, 0.3.0, too.

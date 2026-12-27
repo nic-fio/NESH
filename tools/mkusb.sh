@@ -88,16 +88,18 @@ it worked or not. These four lines write a report to this stick:
       fs0:\> map >> fs0:\report.txt
       fs0:\> smbiosview -t 1 >> fs0:\report.txt
 
-Send report.txt with a few words about the machine to nesh@nicfio.it.
+Send report.txt with a few words about the machine to
+https://github.com/nic-fio/NESH/issues
 
-Documentation: https://nesh.nicfio.it/
+Documentation: https://nic-fio.github.io/NESH/
 
 Licence
 -------
 
 Copyright (c) 2026 Nicola Fiorillo. NESH is free for any noncommercial
 use, under the PolyForm Noncommercial License 1.0.0. For commercial use,
-including use at work inside a company, write to nesh@nicfio.it. The
+including use at work inside a company, open an issue at
+https://github.com/nic-fio/NESH/issues. The
 full text is in LICENSE.txt, the required notice in NOTICE.txt.
 EOF
 mcopy -i "$M" "$TMP" ::/README.txt

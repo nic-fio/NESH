@@ -5,7 +5,7 @@ Required Notice: Copyright (c) 2026 Nicola Fiorillo (https://nicfio.it)
 NESH — the New EFI Shell — is released under the **PolyForm Noncommercial
 License 1.0.0**, the current version 0.3.0 included. See
 [LICENSE.md](LICENSE.md). It is free for any noncommercial use; for commercial
-use write to **nesh@nicfio.it**.
+use open an issue at <https://github.com/nic-fio/NESH/issues>.
 
 Whoever has a copy of version 0.3.0 or of an earlier version may use it, at
 their choice, under the licence it was released with or under the PolyForm

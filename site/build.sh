@@ -1,28 +1,23 @@
 #!/usr/bin/env bash
 # Copyright (c) 2026 Nicola Fiorillo
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# publish.sh - builds the site of NESH in site/public/ and publishes it to
-# https://nesh.nicfio.it (the owner's VPS, user "progetti", /srv/www/nesh.nicfio.it).
-#
-#   site/publish.sh            build and publish
-#   site/publish.sh --build    build only (look at site/public/ first)
+# build.sh - builds the website of NESH in site/public/. GitHub Actions
+# (.github/workflows/site.yml) runs it and publishes the result on GitHub
+# Pages, https://nic-fio.github.io/NESH/, at every push that changes the site,
+# the manuals or the licences.
 #
 # The site: the landing page (site/landing/index.html), the two manuals and
-# their assets from docs/, the licence as a page, and the downloads of the
-# current release (download/: nesh.efi, nesh-usb.img, SHA256SUMS, the licence).
-# The downloads are taken from the GitHub release while the repository is
-# public; after that, from build/ (make, make usb).
+# their assets from docs/, the licence as a page and the checksums of the
+# current release (site/SHA256SUMS). The downloads are the files of the GitHub
+# release: the landing page links them there.
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT=$ROOT/site/public
-HOST=progetti@57.131.27.241
-DEST=/srv/www/nesh.nicfio.it
-VERSION=$(sed -n 's/^#define NESH_VERSION "\(.*\)"/\1/p' "$ROOT/src/core/shell.h")
-URL=https://nesh.nicfio.it
+URL=https://nic-fio.github.io/NESH
 
 rm -rf "$OUT"
-mkdir -p "$OUT/download" "$OUT/assets/vendor"
+mkdir -p "$OUT/assets/vendor"
 
 cp "$ROOT/site/landing/index.html" "$OUT/index.html"
 cp "$ROOT/docs/User Manual.html" "$ROOT/docs/Technical Manual.html" "$OUT/"
@@ -46,34 +41,13 @@ python3 "$SEO" "$OUT/licence.html" "$URL/licence.html" \
     "NESH licence: PolyForm Noncommercial 1.0.0" \
     "NESH is free for any noncommercial use, under the PolyForm Noncommercial License 1.0.0; commercial use needs a licence from the author."
 
-# downloads of the current release
-DL=$OUT/download
-if [ -f "$ROOT/build/nesh.efi" ] && [ -f "$ROOT/build/nesh-usb.img" ] && [ "${NESH_FROM_BUILD:-}" = 1 ]; then
-    cp "$ROOT/build/nesh.efi" "$ROOT/build/nesh-usb.img" "$DL/"
-    (cd "$DL" && sha256sum nesh.efi nesh-usb.img > SHA256SUMS)
-else
-    CACHE=$ROOT/build/release-v$VERSION
-    if [ ! -f "$CACHE/nesh-usb.img" ]; then
-        mkdir -p "$CACHE"
-        gh release download "v$VERSION" --repo nic-fio/NESH --dir "$CACHE" --clobber
-    fi
-    cp "$CACHE/nesh.efi" "$CACHE/nesh-usb.img" "$DL/"
-    (cd "$DL" && sha256sum nesh.efi nesh-usb.img > SHA256SUMS)
-fi
-# the licence of the download: the current one, which covers the published
-# version too (decision of 10 October 2026)
-sed 's/$/\r/' "$ROOT/LICENSE.md" > "$DL/LICENSE.txt"
-sed 's/$/\r/' "$ROOT/NOTICE.md" > "$DL/NOTICE.txt"
+# checksums of the files of the current release
+cp "$ROOT/site/SHA256SUMS" "$OUT/"
 
 # search engines and link previews
 cp "$ROOT/site/og.png" "$OUT/og.png"
 # Google Search Console ownership proof: must stay on the site
 cp "$ROOT"/site/google*.html "$OUT/"
-cat > "$OUT/robots.txt" <<EOF
-User-agent: *
-Allow: /
-Sitemap: $URL/sitemap.xml
-EOF
 TODAY=$(date +%F)
 {
     echo '<?xml version="1.0" encoding="UTF-8"?>'
@@ -84,11 +58,5 @@ TODAY=$(date +%F)
     echo '</urlset>'
 } > "$OUT/sitemap.xml"
 
-echo "built $OUT (version $VERSION):"
+echo "built $OUT:"
 (cd "$OUT" && find . -type f -printf '  %p  %s bytes\n' | sort)
-
-[ "${1:-}" = --build ] && exit 0
-
-# the server ends up identical to site/public (no rsync on either side)
-tar -C "$OUT" -cf - --mode=u=rwX,go=rX . | ssh "$HOST" "find '$DEST' -mindepth 1 -delete && tar -C '$DEST' -xf - --no-same-owner"
-echo "published to $URL"

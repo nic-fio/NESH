@@ -428,6 +428,18 @@ From it came the working rules of the project:
   - **The current version too (10 October 2026):** copies of the current and earlier versions may be used under the licence they were released with or under the PolyForm, at the user's choice; the packages of the current version are rebuilt with the same version number and the new licence files (owner's choice).
   - **Repository public again (10 October 2026):** decision of the owner, after the change of licence; the history (working notes included) is public.
 
+### D23. The website back on GitHub Pages
+
+- **Decision of the owner, 27 December 2026.** The websites of the projects
+  leave the VPS: the site of NESH is published on GitHub Pages,
+  `https://nic-fio.github.io/NESH/`, from this repository, by
+  `.github/workflows/site.yml`. The subdomain `nesh.nicfio.it` and the address
+  `nesh@nicfio.it` (D21, D22) are retired.
+- **Contact:** GitHub issues, for hardware reports and for commercial licences.
+- **Downloads:** the files of the GitHub release.
+- The published 0.3.0 files and `LICENSE-0.3.0` are unchanged and still name
+  the old address.
+
 ---
 
 
@@ -471,4 +483,4 @@ listing), `bootmgr scan`, and the language's `ON ERROR`.
 | `https` | Needs a TLS driver in the firmware; untested. Host names in `http` URLs (DNS) are untested. |
 | UEFI Shell options not supported | `time -tz/-d`; `-l LANG` of `devices`/`devtree` is accepted and ignored. |
 | Not implemented | See "The original plan" above. |
-| License | Settled: freeware, NESH Freeware Licence from 0.3.0 (D21); up to 0.2.1 Apache 2.0 with the Commons Clause (D20). Commercial licences on request at nesh@nicfio.it. Not reviewed by a lawyer: worth doing before signing a commercial licence. |
+| License | Settled: freeware, NESH Freeware Licence from 0.3.0 (D21); up to 0.2.1 Apache 2.0 with the Commons Clause (D20). Commercial licences on request with a GitHub issue (D23). Not reviewed by a lawyer: worth doing before signing a commercial licence. |
