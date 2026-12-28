@@ -1,5 +1,5 @@
 /* Copyright (c) 2026 Nicola Fiorillo
- * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+ * SPDX-License-Identifier: GPL-2.0-or-later */
 
 /* Shell core: command registry, execution, paths, file helpers. */
 #ifndef NESH_SHELL_H
@@ -8,7 +8,7 @@
 #include "con.h"
 
 #define NESH_NAME "NESH"
-#define NESH_VERSION "0.3.0"
+#define NESH_VERSION "0.3.1"
 #define SCRIPT_EXT ".nsb"
 
 /* Exit codes */

@@ -1,7 +1,7 @@
 # NESH — New EFI Shell
 
 [![CI](https://github.com/nic-fio/NESH/actions/workflows/ci.yml/badge.svg)](https://github.com/nic-fio/NESH/actions/workflows/ci.yml)
-[![Licence: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE.md)
+[![Licence: GPL-2.0-or-later](https://img.shields.io/badge/licence-GPL--2.0--or--later-blue)](LICENSE.md)
 [Website, documentation and download](https://nic-fio.github.io/NESH/)
 
 A modern command shell for UEFI firmware, with a real scripting language.
@@ -107,7 +107,8 @@ NESH is tested in QEMU with OVMF. On real machines it has so far only been
 started on two — a Chuwi tablet and a server with a Gigabyte motherboard —
 where the prompt came up, `dir` listed the files and NESH booted Linux. The
 tablet also brought two fixes: Linux no longer crashes when booted from NESH,
-and the cursor shows in `edit`. What
+and the cursor shows in `edit`. According to the
+author (December 2026), NESH works regularly on both machines. What
 AMI, Insyde or Phoenix firmware makes of the rest is the project's main open
 question, and the one thing that cannot be settled here. If you start NESH on a
 real machine, please say how it went — a machine where everything worked is as
@@ -131,28 +132,29 @@ only lists the boot entries until you ask it for a change), `edit` and
 
 ## License
 
-Copyright (c) 2026 Nicola Fiorillo. NESH is **free for any noncommercial
-use**: personal use, study, hobby projects, and use by noncommercial
-organisations such as schools, charities and public bodies. Its source code is
-published under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). For
-**commercial use**, including use at work inside a company, open an
-[issue](https://github.com/nic-fio/NESH/issues). [NOTICE.md](NOTICE.md) has the required notice and the
-third-party components, which keep their own licences.
+Copyright (c) 2026 Nicola Fiorillo. NESH is free software: you can
+redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 2 of the
+License, or (at your option) any later version ([LICENSE.md](LICENSE.md)). It
+comes with no warranty. [NOTICE.md](NOTICE.md) lists the third-party
+components, which keep their own licences.
 
-The PolyForm Noncommercial License covers the current version, 0.3.0, too.
-Whoever has a copy of version 0.3.0 or of an earlier version may use it, at
-their choice, under the licence it was released with or under the PolyForm
-Noncommercial License 1.0.0. The earlier licences:
+The GPL applies from version 0.3.1 on. Copies of
+0.3.0 and of earlier versions, the files of the 0.3.0 release included, may be
+used under the licences they were received with:
 
+- PolyForm Noncommercial License 1.0.0
+  ([LICENSE-PolyForm-Noncommercial-1.0.0](LICENSE-PolyForm-Noncommercial-1.0.0));
 - version 0.3.0: NESH Freeware Licence ([LICENSE-0.3.0](LICENSE-0.3.0));
 - versions 0.1.0 to 0.2.1: Apache License 2.0 with the Commons Clause
   ([LICENSE-0.2.1-and-earlier](LICENSE-0.2.1-and-earlier)).
+
 ## Status
 
-Version 0.3.0. Tested in QEMU with OVMF, including Secure Boot with test keys.
+Version 0.3.1. Tested in QEMU with OVMF, including Secure Boot with test keys.
 Started on two real machines, a Chuwi tablet and a server with a Gigabyte
 motherboard: the prompt came up, `dir` listed the files, and NESH booted Linux.
-Only those steps were tried; the rest of the commands are still verified only
-in QEMU — see [Reports from real hardware](#reports-from-real-hardware) above,
+In that first test only those steps were tried. According to the author
+(December 2026), NESH works regularly on both of these machines — see [Reports from real hardware](#reports-from-real-hardware) above,
 and the open questions at the end of the
 [decisions document](docs/decisions-and-history.md).

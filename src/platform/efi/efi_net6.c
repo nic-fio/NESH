@@ -1,5 +1,5 @@
 /* Copyright (c) 2026 Nicola Fiorillo
- * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+ * SPDX-License-Identifier: GPL-2.0-or-later */
 
 /* IPv6 network commands on top of the firmware IPv6 stack: ifconfig6, ping6.
  * tftp, http and ping accept IPv6 addresses too (see efi_net.c). The firmware

@@ -1,5 +1,5 @@
 /* Copyright (c) 2026 Nicola Fiorillo
- * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+ * SPDX-License-Identifier: GPL-2.0-or-later */
 
 /* Network commands on top of the firmware IPv4 stack: ifconfig, ping, tftp, http.
  * ping, tftp and http switch to the IPv6 stack (efi_net6.c) for IPv6 addresses.

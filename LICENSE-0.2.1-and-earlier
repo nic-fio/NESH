@@ -1,5 +1,9 @@
 This is the licence of NESH versions up to and including 0.2.1.
-Version 0.3.0 was released under the NESH Freeware Licence (LICENSE-0.3.0). Since 10 October 2026 NESH, 0.3.0 included, is released under the PolyForm Noncommercial License 1.0.0 in LICENSE.md; copies of these versions may be used under either licence, at the user's choice.
+Version 0.3.0 was released under the NESH Freeware Licence (LICENSE-0.3.0).
+Copies of these versions received before the change to the GPL may also be
+used, at the user's choice, under the PolyForm Noncommercial License 1.0.0
+(LICENSE-PolyForm-Noncommercial-1.0.0). Versions after 0.3.0 are released
+under the GPL-2.0-or-later (LICENSE.md).
 
 "Commons Clause" License Condition v1.0
 

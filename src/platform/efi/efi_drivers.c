@@ -1,5 +1,5 @@
 /* Copyright (c) 2026 Nicola Fiorillo
- * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+ * SPDX-License-Identifier: GPL-2.0-or-later */
 
 /* Drivers and devices: drivers, devices, devtree, dh, openinfo, connect,
  * disconnect, reconnect, load, unload, drvdiag, drvcfg.

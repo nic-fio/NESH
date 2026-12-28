@@ -1,5 +1,5 @@
 /* Copyright (c) 2026 Nicola Fiorillo
- * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+ * SPDX-License-Identifier: GPL-2.0-or-later */
 
 /* Memory and hardware: dmem, mm, pci, smbiosview, acpiview, mode, sermode,
  * loadpcirom, gop, cpuid. Writes are refused while Secure Boot is active. */
@@ -307,7 +307,7 @@ static int cmd_mm(int argc, char **argv)
         return RC_OK;
     }
     /* display; interactive: type a new value, Enter for the next, q to quit */
-    for (int count = 0;; count++) {
+    for (;;) {
         uint64_t v;
         if (!mm_read(kind, addr, w, &v))
             return cmd_err("mm", "read failed at %llx", (unsigned long long)addr);
@@ -331,7 +331,6 @@ static int cmd_mm(int argc, char **argv)
             if (!hexarg(in, &nv)) {
                 err_printf("mm: enter a hexadecimal value, Enter for the next address, q to quit\n");
                 free(in);
-                count--;
                 continue;
             }
             if (!hw_write_allowed("mm")) {

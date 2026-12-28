@@ -440,6 +440,24 @@ From it came the working rules of the project:
 - The published 0.3.0 files and `LICENSE-0.3.0` are unchanged and still name
   the old address.
 
+### D24. GPL-2.0-or-later
+
+- **Context.** On 28 December 2026 the owner decided to propose NESH to Debian,
+  which needs a free licence: the PolyForm Noncommercial License of D22 forbids
+  commercial use and cannot enter Debian.
+- **Decision of the owner.** NESH is released under the GNU General Public
+  License, version 2 or any later version. `LICENSE.md` holds the official text
+  of version 2, unchanged; every source file written for the project says
+  `SPDX-License-Identifier: GPL-2.0-or-later`. The PolyForm `Required Notice:`
+  line is gone from `NOTICE.md`.
+- **Earlier copies.** The GPL applies from version 0.3.1.
+  Copies of 0.3.0 and of earlier versions may be used under the licences they
+  were received with; the PolyForm text is now
+  `LICENSE-PolyForm-Noncommercial-1.0.0`.
+- **What changes from D22:** commercial use and redistribution are allowed;
+  whoever distributes NESH, changed or not, must give the source under the GPL.
+  The paid commercial licences of D22 and D23 are no longer offered.
+
 ---
 
 
@@ -478,9 +496,9 @@ listing), `bootmgr scan`, and the language's `ON ERROR`.
 
 | Topic | Status |
 |---|---|
-| Real hardware | The automatic tests run in QEMU/OVMF. NESH has been started on two real machines, a Chuwi tablet and a server with a Gigabyte motherboard: the prompt came up, `dir` listed the files, and NESH booted Linux. On the tablet `edit` was also tried, and two defects were fixed (history, phase 14). Nothing else was tried there, and the firmware vendor and Secure Boot state were not recorded; the other commands, and firmware from AMI, Insyde or Phoenix in general, remain unverified. |
+| Real hardware | The automatic tests run in QEMU/OVMF. NESH has been started on two real machines, a Chuwi tablet and a server with a Gigabyte motherboard: the prompt came up, `dir` listed the files, and NESH booted Linux. On the tablet `edit` was also tried, and two defects were fixed (history, phase 14). In those first tests nothing else was tried, and the firmware vendor and Secure Boot state were not recorded. According to the author (December 2026), NESH works regularly on both machines; which other commands were used was not recorded. Firmware from AMI, Insyde or Phoenix in general remains unverified. |
 | Architectures | x86-64 only; AArch64 and IA32 builds are possible future work. |
 | `https` | Needs a TLS driver in the firmware; untested. Host names in `http` URLs (DNS) are untested. |
 | UEFI Shell options not supported | `time -tz/-d`; `-l LANG` of `devices`/`devtree` is accepted and ignored. |
 | Not implemented | See "The original plan" above. |
-| License | Settled: freeware, NESH Freeware Licence from 0.3.0 (D21); up to 0.2.1 Apache 2.0 with the Commons Clause (D20). Commercial licences on request with a GitHub issue (D23). Not reviewed by a lawyer: worth doing before signing a commercial licence. |
+| License | Settled: GPL-2.0-or-later (D24). Earlier copies keep the licences of D20, D21 and D22. |

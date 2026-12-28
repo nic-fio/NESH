@@ -1,5 +1,5 @@
 /* Copyright (c) 2026 Nicola Fiorillo
- * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+ * SPDX-License-Identifier: GPL-2.0-or-later */
 
 /* UEFI Shell 2.2 protocols (from the UEFI Shell Specification), plus the
  * few extra UEFI protocols the shell implementation needs. */

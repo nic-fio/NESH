@@ -1,6 +1,6 @@
 #!/bin/sh
 # Copyright (c) 2026 Nicola Fiorillo
-# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Boots nesh.efi in QEMU with OVMF from a virtual FAT disk (build/esp).
 #   run-qemu.sh OVMF.fd nesh.efi           interactive, serial console
 #   run-qemu.sh --test OVMF.fd nesh.efi    runs tests/efi/run.nsb, prints the log, exits
@@ -17,6 +17,9 @@ OVMF=$1
 EFI=$2
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 ESP=$ROOT/build/esp
+# the binary fixtures may be absent (a distribution may leave them out):
+# the tests that need them are skipped
+have() { [ -f "$1" ]; }
 [ -f "$OVMF" ] || { echo "OVMF firmware not found: $OVMF (set OVMF=...)"; exit 1; }
 
 rm -rf "$ESP"
@@ -62,8 +65,10 @@ if [ $SB = 1 ]; then
     mkdir -p "$ESP/EFI/BOOT" "$ESP/apps"
     sbsign --key "$SBDIR/db.key" --cert "$SBDIR/db.crt" --output "$ESP/EFI/BOOT/BOOTX64.EFI" "$EFI" >/dev/null
     cp "$EFI" "$ESP/apps/nesh-unsigned.efi"                    # an unsigned application
-    cp "$ROOT"/tests/fixtures/edk2/pci.efi "$ESP/apps/"        # an unsigned UEFI Shell app
-    cp "$ROOT"/tests/fixtures/netdrv/Ip4Dxe.efi "$ESP/apps/"   # an unsigned driver
+    # an unsigned UEFI Shell app and an unsigned driver
+    for f in edk2/pci.efi netdrv/Ip4Dxe.efi; do
+        if have "$ROOT/tests/fixtures/$f"; then cp "$ROOT/tests/fixtures/$f" "$ESP/apps/"; fi
+    done
     cp "$ROOT/tests/efi/secureboot.nsb" "$ESP/startup.nsb"
     ACCEL="-accel tcg"
     [ -w /dev/kvm ] && ACCEL="-accel kvm -accel tcg"
@@ -104,6 +109,8 @@ ACCEL="-accel tcg"
 [ -w /dev/kvm ] && ACCEL="-accel kvm -accel tcg"
 
 if [ $NET = 1 ]; then
+    have "$ROOT"/tests/fixtures/netdrv/*.efi ||
+        { echo "qemu network tests skipped: tests/fixtures/netdrv/*.efi not present"; exit 0; }
     # network: QEMU user networking (DHCP, TFTP server on 10.0.2.2; IPv6: router
     # advertisements for fec0::/64, host fec0::2) + an HTTP server on the host
     SRV=$ROOT/build/netsrv
@@ -136,7 +143,9 @@ elif [ $TEST = 1 ]; then
     cp "$ROOT/build/tests/shelltest.efi" "$ESP/tests/apps/"
     # the same application without an extension: it must still be executable
     cp "$ROOT/build/tests/shelltest.efi" "$ESP/tests/apps/shelltest"
-    cp "$ROOT"/tests/fixtures/edk2/*.efi "$ESP/tests/apps/"
+    if have "$ROOT"/tests/fixtures/edk2/*.efi; then
+        cp "$ROOT"/tests/fixtures/edk2/*.efi "$ESP/tests/apps/"
+    fi
     # PCI option ROM for the loadpcirom test, from the QEMU installation (iPXE, GPL)
     ROM=${QEMU_ROM:-/usr/share/qemu/efi-virtio.rom}
     [ -f "$ROM" ] && cp "$ROM" "$ESP/tests/apps/efi-virtio.rom"

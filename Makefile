@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Nicola Fiorillo
-# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-License-Identifier: GPL-2.0-or-later
 
 # NESH - New EFI Shell
 #
@@ -27,8 +27,9 @@ COMMON_SRC := \
 	src/cmd/cmd_core.c src/cmd/cmd_fs.c src/cmd/cmd_text.c src/cmd/cmd_util.c src/cmd/cmd_edit.c \
 	src/lib/eficomp.c
 
+# $(sort): the link order, and so nesh.efi, must not depend on the locale
 EFI_SRC := $(COMMON_SRC) src/lib/libc.c src/lib/fmt.c src/pal/pal_efi.c \
-	$(wildcard src/platform/efi/*.c)
+	$(sort $(wildcard src/platform/efi/*.c))
 
 HOST_SRC := $(COMMON_SRC) src/pal/pal_host.c src/platform/host.c
 

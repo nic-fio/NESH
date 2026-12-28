@@ -213,14 +213,12 @@ Not yet: ARM64 and IA32 builds.
   With Secure Boot active, sign it with a trusted key first (see the user manual).
 - Source: `https://github.com/nic-fio/NESH`.
 
-## Licence (free)
+## Licence
 
-**Free for noncommercial use.** PolyForm Noncommercial License 1.0.0 (from the version
-after 0.3.0): personal use, study, hobby projects, schools, charities and public bodies.
-Commercial use, including use at work inside a company, needs a written licence: write to
-nesh@nicfio.it. Version 0.3.0 keeps the NESH Freeware Licence, versions up to 0.2.1 keep
-Apache 2.0 with the Commons Clause.
-Say it plainly: not «open source» by the OSI definition (small print is enough).
+**Free software.** GNU General Public License, version 2 or any later version
+(GPL-2.0-or-later), from version 0.3.1. Copies of 0.3.0 and earlier may be used
+under the licences they were received with: PolyForm Noncommercial License 1.0.0, NESH
+Freeware Licence (0.3.0), Apache 2.0 with the Commons Clause (up to 0.2.1).
 No prices, no «Buy» buttons, no «Pro» edition.
 
 ## Sections of the page (in this order, adapt the layout)

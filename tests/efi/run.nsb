@@ -74,12 +74,24 @@ check "which without extension", INSTR(RUN$("which fs0:\tests\apps\shelltest"), 
 WRITEFILE "fs1:\tmp\datafile", "not an EFI image"
 out$ = RUN$("fs1:\tmp\datafile")
 check "data file without extension is not executable", ERR = 127
-out$ = RUN$("fs0:\tests\apps\pci.efi")
-check "EDK2 pci.efi", ERR = 0 AND INSTR(out$, "Host/PCI bridge") > 0
-out$ = RUN$("fs0:\tests\apps\usb.efi")
-check "EDK2 usb.efi", ERR = 0 AND INSTR(out$, "USB") > 0
-out$ = RUN$("fs0:\tests\apps\tftp.efi")
-check "EDK2 tftp.efi argument check", INSTR(out$, "Too few arguments") > 0
+IF FILEEXISTS("fs0:\tests\apps\pci.efi") THEN
+  out$ = RUN$("fs0:\tests\apps\pci.efi")
+  check "EDK2 pci.efi", ERR = 0 AND INSTR(out$, "Host/PCI bridge") > 0
+ELSE
+  PRINT "SKIP EDK2 pci.efi (skipped: tests/fixtures/edk2/pci.efi not present)"
+END IF
+IF FILEEXISTS("fs0:\tests\apps\usb.efi") THEN
+  out$ = RUN$("fs0:\tests\apps\usb.efi")
+  check "EDK2 usb.efi", ERR = 0 AND INSTR(out$, "USB") > 0
+ELSE
+  PRINT "SKIP EDK2 usb.efi (skipped: tests/fixtures/edk2/usb.efi not present)"
+END IF
+IF FILEEXISTS("fs0:\tests\apps\tftp.efi") THEN
+  out$ = RUN$("fs0:\tests\apps\tftp.efi")
+  check "EDK2 tftp.efi argument check", INSTR(out$, "Too few arguments") > 0
+ELSE
+  PRINT "SKIP EDK2 tftp.efi argument check (skipped: tests/fixtures/edk2/tftp.efi not present)"
+END IF
 ' --- drivers and devices ---
 out$ = RUN$("drivers")
 check "drivers", ERR = 0 AND INSTR(out$, "PCI Bus Driver") > 0 AND INSTR(out$, "PciBusDxe") > 0

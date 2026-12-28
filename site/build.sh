@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copyright (c) 2026 Nicola Fiorillo
-# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-License-Identifier: GPL-2.0-or-later
 # build.sh - builds the website of NESH in site/public/. GitHub Actions
 # (.github/workflows/site.yml) runs it and publishes the result on GitHub
 # Pages, https://nic-fio.github.io/NESH/, at every push that changes the site,
@@ -26,6 +26,7 @@ python3 "$ROOT/site/licence-page.py" "$ROOT/LICENSE.md" > "$OUT/licence.html"
 # the earlier licences, linked from licence.html: their versions may still be
 # used under them, at the user's choice
 mkdir -p "$OUT/licences"
+cp "$ROOT/LICENSE-PolyForm-Noncommercial-1.0.0" "$OUT/licences/LICENSE-PolyForm-Noncommercial-1.0.0.txt"
 cp "$ROOT/LICENSE-0.3.0" "$OUT/licences/LICENSE-0.3.0.txt"
 cp "$ROOT/LICENSE-0.2.1-and-earlier" "$OUT/licences/LICENSE-0.2.1-and-earlier.txt"
 
@@ -38,8 +39,8 @@ python3 "$SEO" "$OUT/Technical Manual.html" "$URL/Technical%20Manual.html" \
     "NESH Technical Manual — architecture and internals of the UEFI shell" \
     "How NESH, the New EFI Shell, is built: architecture, the BASIC interpreter, the UEFI platform layer, testing in QEMU and OVMF."
 python3 "$SEO" "$OUT/licence.html" "$URL/licence.html" \
-    "NESH licence: PolyForm Noncommercial 1.0.0" \
-    "NESH is free for any noncommercial use, under the PolyForm Noncommercial License 1.0.0; commercial use needs a licence from the author."
+    "NESH licence: GPL-2.0-or-later" \
+    "NESH is free software, under the GNU General Public License, version 2 or any later version."
 
 # checksums of the files of the current release
 cp "$ROOT/site/SHA256SUMS" "$OUT/"

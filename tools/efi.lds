@@ -1,5 +1,5 @@
 /* Copyright (c) 2026 Nicola Fiorillo
- * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+ * SPDX-License-Identifier: GPL-2.0-or-later */
 
 /* Linker script for NESH: ELF image at base 0, page-aligned sections.
  * tools/elf2efi.py turns the result into a PE32+ EFI application. */

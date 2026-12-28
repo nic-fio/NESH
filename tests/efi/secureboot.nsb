@@ -35,12 +35,20 @@ check "sermode list", ERR = 0
 out$ = RUN$("fs0:\apps\nesh-unsigned.efi -c ""PRINT 1""")
 PRINT out$
 check "unsigned application refused", ERR <> 0
-out$ = RUN$("fs0:\apps\pci.efi")
-PRINT out$
-check "unsigned EDK2 app refused", ERR <> 0
-out$ = RUN$("load fs0:\apps\Ip4Dxe.efi")
-PRINT out$
-check "unsigned driver refused", ERR <> 0
+IF FILEEXISTS("fs0:\apps\pci.efi") THEN
+  out$ = RUN$("fs0:\apps\pci.efi")
+  PRINT out$
+  check "unsigned EDK2 app refused", ERR <> 0
+ELSE
+  PRINT "SKIP unsigned EDK2 app refused (skipped: tests/fixtures/edk2/pci.efi not present)"
+END IF
+IF FILEEXISTS("fs0:\apps\Ip4Dxe.efi") THEN
+  out$ = RUN$("load fs0:\apps\Ip4Dxe.efi")
+  PRINT out$
+  check "unsigned driver refused", ERR <> 0
+ELSE
+  PRINT "SKIP unsigned driver refused (skipped: tests/fixtures/netdrv/Ip4Dxe.efi not present)"
+END IF
 ' 6. ordinary UEFI variables can still be written
 RUN "var set NeshSbTest hello -g shell"
 check "var set allowed", ERR = 0

@@ -37,7 +37,7 @@ user brings them up. The reasoning for each is in
 | **Secure Boot: reads yes, writes no** | Low-level hardware writes (`mm` on I/O and PCI config, `hexedit -m`) are refused while Secure Boot is active. The **clock and the serial port stay allowed** — the user ruled they are not a security risk. |
 | **Manuals entirely in English (4 October 2026)** | Every page of `docs/` is in English, everywhere: running text, code and its comments, figures, diagrams, image captions. No Italian label in parentheses, no Italian example text. `tools/gen-docs.py --check` (in `make test`) reports any Italian it finds. |
 | **Light documentation only** | No dark themes, no dark-mode media queries, no theme toggle. The code blocks are dark: that comes with the common style of the manuals, and the owner confirmed it on 1 October 2026 together with the common style. |
-| **PolyForm Noncommercial (10 October 2026, D22)** | `LICENSE.md`: the PolyForm Noncommercial License 1.0.0, official text, unchanged, for 0.3.0 too. Free for any noncommercial use; commercial use, also inside a company, needs a licence, asked for with a GitHub issue. `NOTICE.md` starts with the `Required Notice:` line. Every source file written for the project starts with `Copyright (c) 2026 Nicola Fiorillo` and `SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0`: a new file gets them too. 0.3.0 keeps the NESH Freeware Licence (`LICENSE-0.3.0`), versions up to 0.2.1 Apache 2.0 + Commons Clause (`LICENSE-0.2.1-and-earlier`). **Since 10 October 2026 (owner's decision) it covers the current version too: copies of the current and earlier versions may be used under the licence they were released with or under the PolyForm, at the user's choice. Footers: `Licence: PolyForm Noncommercial 1.0.0`. The website shows the summary, the full text, the required notice and the earlier licences (`site/licence-page.py`, texts in `licences/`), and links the source on GitHub.** |
+| **GPL-2.0-or-later (28 December 2026, D24)** | `LICENSE.md`: the GNU General Public License version 2, official text, unchanged; «or any later version». Chosen to get NESH into Debian, which needs a free licence. `NOTICE.md` holds the copyright and the third-party notices. Every source file written for the project starts with `Copyright (c) 2026 Nicola Fiorillo` and `SPDX-License-Identifier: GPL-2.0-or-later`: a new file gets them too. It applies from version 0.3.1; copies of 0.3.0 and earlier may be used under the licences they were received with (`LICENSE-PolyForm-Noncommercial-1.0.0`, `LICENSE-0.3.0`, `LICENSE-0.2.1-and-earlier`). Footers: `Licence: GPL-2.0-or-later`. The website shows a summary, the full text and the earlier licences (`site/licence-page.py`, texts in `licences/`), and links the source on GitHub. |
 
 ## The repository
 
@@ -100,7 +100,7 @@ and new tables and figures with `<figcaption class="cap">Table 0.0 — ...` (or
 
 Releases: bump `NESH_VERSION` in `src/core/shell.h` **and** the version strings
 in `README.md`, `docs/index.html`, both manuals (cover, footer and the tested example
-output), and on the landing page (`site/landing/index.html`: version strings, the size of the `nesh.efi` built by CI (not the local build: the compilers differ), and a new card in the «Releases» section; also the version in the download links there, and `site/SHA256SUMS` with the checksums of `nesh.efi` and `nesh-usb.img`), then tag. The footers read «Licence: PolyForm Noncommercial 1.0.0». The annotated tag message becomes the release notes; CI
+output), and on the landing page (`site/landing/index.html`: version strings, the size of the `nesh.efi` built by CI (not the local build: the compilers differ), and a new card in the «Releases» section; also the version in the download links there, and `site/SHA256SUMS` with the checksums of `nesh.efi` and `nesh-usb.img`), then tag. The footers read «Licence: GPL-2.0-or-later». The annotated tag message becomes the release notes; CI
 builds `nesh.efi` and publishes it. `nesh-usb.img` is uploaded by hand
 (`make usb`, then `gh release upload`).
 
@@ -112,7 +112,8 @@ Chuwi tablet and a server with a Gigabyte motherboard the prompt came up, `dir`
 worked and NESH booted Linux — nothing else was tried, firmware vendor and
 Secure Boot state were not recorded. In October 2026 the tablet showed two
 defects, both fixed and confirmed there: the efifb crash of Linux booted from
-NESH (D16e) and the missing cursor in `edit` (history, phase 14). Broader hardware coverage is still the
+NESH (D16e) and the missing cursor in `edit` (history, phase 14). According to
+the author (December 2026), NESH works regularly on both machines. Broader hardware coverage is still the
 main open item, and the reason for the announcement on the OSDev forum asking
 for reports. Also open:
 `find`, `crc32`, `sha256`, `efiinfo`, a `secureboot` key listing,

@@ -99,12 +99,15 @@ jobs:
           **Secure Boot:** the file is not signed. Sign it with your own key or
           disable Secure Boot (see the user manual).
 
-          **Licence:** PolyForm Noncommercial License 1.0.0, attached here as
-          \`LICENSE.md\` and \`NOTICE.md\`: free for any noncommercial use;
-          for commercial use open an issue at https://github.com/nic-fio/NESH/issues.
+          **Licence:** GNU General Public License, version 2 or any later
+          version (GPL-2.0-or-later), attached here as \`LICENSE.md\`, with
+          the notices in \`NOTICE.md\`. The source code is this tag. The other
+          \`LICENSE-*\` files are the licences of earlier versions, named in
+          \`NOTICE.md\`.
 
           Documentation: https://nic-fio.github.io/NESH/
           EOF
           gh release create "$GITHUB_REF_NAME" dist/nesh.efi dist/SHA256SUMS \
             LICENSE.md NOTICE.md \
+            LICENSE-PolyForm-Noncommercial-1.0.0 LICENSE-0.3.0 LICENSE-0.2.1-and-earlier \
             --title "NESH $GITHUB_REF_NAME" --notes-file notes.md --verify-tag

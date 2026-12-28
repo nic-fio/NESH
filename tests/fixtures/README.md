@@ -12,6 +12,9 @@ They let the QEMU tests check that applications written for the UEFI Shell run
 under NESH, and load the network stack that Debian's OVMF only loads for
 network boot.
 
+A distribution may leave these binaries out of its source package; the tests that need them
+are then reported as skipped.
+
 The PCI option ROM used by the `loadpcirom` test (`efi-virtio.rom`, iPXE,
 GPL-2.0) is not stored here: `tools/run-qemu.sh` copies it from the QEMU
 installation (`QEMU_ROM=`, default `/usr/share/qemu/efi-virtio.rom`, package

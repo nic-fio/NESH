@@ -1,6 +1,6 @@
 #!/bin/sh
 # Copyright (c) 2026 Nicola Fiorillo
-# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Build a bootable disk image with NESH on it: GPT + one EFI system
 # partition (FAT32) holding \EFI\BOOT\BOOTX64.EFI, the examples, the
 # licence and a README. Write it to a USB stick with
@@ -47,8 +47,8 @@ mcopy -i "$M" "$ROOT"/examples/*.nsb ::/examples/
 TMP=$(mktemp)
 trap 'rm -f "$TMP"' EXIT
 
-# the licence travels with the binary: the PolyForm Noncommercial License
-# asks that whoever gets a copy also gets its terms and the required notice.
+# the licence travels with the binary: the GPL asks that whoever gets a copy
+# also gets its terms.
 # Everything on the stick is CRLF, so a text editor on any system reads it.
 sed 's/$/\r/' "$ROOT"/LICENSE.md > "$TMP"
 mcopy -i "$M" "$TMP" ::/LICENSE.txt
@@ -80,7 +80,7 @@ boot loader of the EFI system partition (\EFI\BOOT\BOOTX64.EFI).
     start; examples\bootmenu.nsb is an interactive boot menu.
 
 You are holding the one thing the project cannot test by itself: a real
-machine. NESH has only ever run in QEMU, so please say how it went, whether
+machine. NESH has run on very few of them, so please say how it went, whether
 it worked or not. These four lines write a report to this stick:
 
       fs0:\> ver > fs0:\report.txt
@@ -96,11 +96,10 @@ Documentation: https://nic-fio.github.io/NESH/
 Licence
 -------
 
-Copyright (c) 2026 Nicola Fiorillo. NESH is free for any noncommercial
-use, under the PolyForm Noncommercial License 1.0.0. For commercial use,
-including use at work inside a company, open an issue at
-https://github.com/nic-fio/NESH/issues. The
-full text is in LICENSE.txt, the required notice in NOTICE.txt.
+Copyright (c) 2026 Nicola Fiorillo. NESH is free software, under the GNU
+General Public License, version 2 or any later version (GPL-2.0-or-later),
+with no warranty. The full text is in LICENSE.txt, the notices in
+NOTICE.txt. The source code is at https://github.com/nic-fio/NESH.
 EOF
 mcopy -i "$M" "$TMP" ::/README.txt
 
